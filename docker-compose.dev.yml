@@ -1,0 +1,39 @@
+version: "3.9"
+services:
+  ai_core:
+    build:
+      context: https://github.com/bergprods/ai-core.git#main
+    env_file:
+      - ../backend/.env
+    networks:
+      - appnet
+    profiles:
+      - dev
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    env_file:
+      - ../backend/.env
+    ports:
+      - "8000:8000"
+    networks:
+      - appnet
+    profiles:
+      - dev
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5174:80"
+    networks:
+      - appnet
+    profiles:
+      - dev
+
+networks:
+  appnet:
+    driver: bridge

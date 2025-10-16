@@ -1,0 +1,35 @@
+version: "3.9"
+services:
+  ai_core:
+    image: ghcr.io/bergprods/ai-core:main
+    env_file:
+      - ../backend/.env
+    networks:
+      - appnet
+
+  backend:
+    image: ghcr.io/bergprods/backend:main
+    env_file:
+      - ../backend/.env
+    ports:
+      - "8000:8000"
+    networks:
+      - appnet
+
+  frontend:
+    image: ghcr.io/bergprods/frontend:main
+    ports:
+      - "5174:80"
+    networks:
+      - appnet
+
+  github_service:
+    image: ghcr.io/bergprods/github-service:main
+    env_file:
+      - ../backend/.env
+    networks:
+      - appnet
+
+networks:
+  appnet:
+    driver: bridge
